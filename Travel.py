@@ -14,7 +14,21 @@ import os
 st.set_page_config(page_title="AI Travel Planner", page_icon="✈️", layout="centered")
 
 # Secure API Key
-API_KEY =  "****************************"
+def get_api_key():
+    """Read the key from the environment, then from .streamlit/secrets.toml."""
+    if os.getenv("GOOGLE_API_KEY"):
+        return os.getenv("GOOGLE_API_KEY")
+    try:
+        return st.secrets["GOOGLE_API_KEY"]
+    except (KeyError, FileNotFoundError):
+        return None
+
+
+API_KEY = get_api_key()
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+if not API_KEY:
+    st.error("GOOGLE_API_KEY is not set. Add it as an environment variable or in .streamlit/secrets.toml.")
+    st.stop()
 # UI Title & Description
 st.title("🌍 AI-Powered Travel Planner")
 st.write("📍 Enter your travel details to get estimated travel costs, durations, and recommendations for various travel modes!")
@@ -38,7 +52,7 @@ if st.button("🔍 Generate Travel Plan"):
                 ])
 
             # Initialize Chat Model
-            chat_model = ChatGoogleGenerativeAI(api_key=API_KEY, model="gemini-2.0-flash-exp")
+            chat_model = ChatGoogleGenerativeAI(api_key=API_KEY, model=MODEL)
             parser = StrOutputParser()
             chain = chat_template | chat_model | parser
 

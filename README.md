@@ -1,59 +1,66 @@
-# ✈️🌍 GenAI Travel Planner 🌍✈️  
-🎯 **AI-Powered Personalized Itinerary Planner for Smart Travel**
+# ✈️ GenAI Travel Planner
 
----
+**Type a source and a destination, get every way to get there.**
 
-## 🚀 Project Overview
+A Streamlit app that uses Google Gemini (through LangChain) to compare travel options between two places: bike, cab, bus, train and flight, each with estimated distance, cost, travel time and useful details such as stops or traffic. It also suggests popular local food stops along the route.
 
-**GenAI Travel Planner** is an advanced AI-powered travel assistant that generates customized itineraries tailored to user preferences. Leveraging the power of **GPT-4** and **Gemini APIs**, the planner dynamically suggests destinations, activities, accommodations, and local experiences while factoring in the user's budget, schedule, and interests.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-🦜-1C3C3C)
+![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=google&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-This application is designed to **save time, optimize budgets, and enhance travel experiences** by offering well-structured, intelligent itineraries.
+## ✨ Features
 
----
+- 🗺️ Compare **bike, cab, bus, train and flight** for any route
+- 💰 Estimated **cost, duration and distance** for each mode
+- 🍜 **Food stops** worth trying along the way
+- 🎨 Clean Streamlit UI with an icon for each travel mode
 
-## 🎁 Key Features
+## 🛠️ Tech stack
 
-✅ **AI-Powered Itinerary Generation:**  
-- Crafts detailed, day-wise travel plans.  
-- Recommends top attractions, restaurants, and activities.
+| Part | Tool |
+| :--- | :--- |
+| UI | Streamlit |
+| LLM orchestration | LangChain (`ChatPromptTemplate` → model → `StrOutputParser`) |
+| Model | Google Gemini via `langchain-google-genai` |
 
-✅ **Budget Optimization:**  
-- Provides cost-effective suggestions based on budget constraints.  
-- Estimates expenses for accommodation, dining, and local transportation.
+## 🚀 Getting started
 
-✅ **Real-Time Weather Insights:**  
-- Integrates weather forecasts to ensure optimal travel plans.  
-- Suggests alternate plans in case of unfavorable conditions.
+```bash
+git clone https://github.com/VIKRAM-009/GenAI-Travel-Planner.git
+cd GenAI-Travel-Planner
+pip install -r requirements.txt
+```
 
-✅ **Multi-Language Support:**  
-- Offers itinerary recommendations in multiple languages.  
-- Enhances accessibility for international travelers.
+Get a free API key from [Google AI Studio](https://aistudio.google.com/apikey) and provide it in **one** of these ways:
 
-✅ **Dynamic API Integration:**  
-- Utilizes Google Maps API for location recommendations.  
-- Integrates with flight/hotel APIs for seamless booking.
+```bash
+# Option 1: environment variable
+export GOOGLE_API_KEY="your-key"
+```
 
----
+```toml
+# Option 2: .streamlit/secrets.toml (already in .gitignore)
+GOOGLE_API_KEY = "your-key"
+```
 
-## 🛠️ Tech Stack
+Then run:
 
-| Technology    | Usage                                  |
-|---------------|----------------------------------------|
-| 🧠 **AI Model**   | GPT-4 / Gemini API for natural language generation |
-| 🎨 **Frontend**    | Streamlit for intuitive user interface |
-| ⚡ **Backend**     | Python (Flask/FastAPI) for API handling |
-| 🔗 **Version Control** | Git & GitHub for collaboration and version control |
+```bash
+streamlit run Travel.py
+```
 
----
+Optional: set `GEMINI_MODEL` to use a different Gemini model (default `gemini-3.8-flash`).
 
-## 📚 Project Workflow
+> ⚠️ Never commit your API key. Costs, times and distances are AI estimates, so check them before you book.
 
-1. 📝 **User Inputs Preferences**  
-   - Selects destination, dates, budget, and travel style.  
+## 🔭 Ideas for later
 
-2. 🔎 **AI Processes Data**  
-   - Fetches relevant travel information and plans the itinerary.  
+- Day-wise itineraries with budget and dates
+- Live weather and maps integration
+- Multi-language output
 
-3. 📢 **Itinerary Generation**  
-   - Provides a comprehensive, day-wise travel plan.  
-.......................................................................
+## 📄 License
+
+[MIT](LICENSE)
